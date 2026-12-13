@@ -4,7 +4,11 @@ A FastAPI app generates simulated ride bookings and sends them to Azure Event Hu
 
 [Pipeline source](Code_Files/) | [Sample data](Data/) | [Azure and Databricks](#azure-resources-and-databricks-tables) | [Setup](#run-the-project) | [Example analysis](#average-fare-by-pickup-city)
 
-![Databricks pipeline graph showing Event Hubs and bulk rides converging at staging, six reference tables, and seven output tables](docs/pipeline.png)
+## Project architecture
+
+![Live bookings and historical files converge in Databricks Spark to produce a star schema](architecture.png)
+
+The upper path streams bookings through Azure Event Hubs. The lower path uses Azure Data Factory to copy files from GitHub into Azure Storage, shown by the cylinder labeled `EventHub` in the diagram.
 
 ## Batch ingestion with Azure Data Factory
 
@@ -15,6 +19,8 @@ The iles_array lookup supplies a list of files. ForEachFile runs the HTTP_Inges
 Before running the copy, check the source and destination names against [Data](Data/). The [example file list](files_array.json) uses map_rides and map_types where the bronze notebook expects ulk_rides.json and map_vehicle_types.json.
 
 ## From booking to fact table
+
+![Databricks pipeline graph showing Event Hubs and bulk rides converging at staging, six reference tables, and seven output tables](docs/pipeline.png)
 
 | Stage | What happens | Implementation |
 | --- | --- | --- |
