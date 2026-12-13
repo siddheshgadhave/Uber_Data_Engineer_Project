@@ -2,7 +2,7 @@
 
 A FastAPI app generates simulated ride bookings and sends them to Azure Event Hubs. A Databricks Lakeflow pipeline combines those events with **2,000 historical rides**, enriches them with six lookup tables, and builds a Delta model for fare, trip and payment analysis.
 
-[Pipeline source](Code_Files/) | [Sample data](Data/) | [Setup](#run-the-project) | [Example analysis](#average-fare-by-pickup-city)
+[Pipeline source](Code_Files/) | [Sample data](Data/) | [Azure and Databricks](#azure-resources-and-databricks-tables) | [Setup](#run-the-project) | [Example analysis](#average-fare-by-pickup-city)
 
 ![Databricks pipeline graph showing Event Hubs and bulk rides converging at staging, six reference tables, and seven output tables](docs/pipeline.png)
 
@@ -22,6 +22,33 @@ Before running the copy, check the source and destination names against [Data](D
 | Stage | Two append flows load historical records and parsed events into `stg_rides`. | [PySpark flows](Code_Files/silver.py) |
 | Enrich | Six left joins add city, vehicle make and type, payment method, ride status and cancellation reason. The stream uses a three-minute booking-time watermark. | [Spark SQL](Code_Files/silver_obt.sql) |
 | Model | Auto CDC flows populate the fare and trip measures in `fact` and maintain six dimensions. | [Model definitions](Code_Files/model.py) |
+
+## Azure resources and Databricks tables
+
+The two ingestion paths meet in `stg_rides`. Azure Data Factory copies historical rides and lookup files into Azure Storage for the bronze notebook. Event Hubs carries live bookings to `rides_raw`.
+
+<details>
+<summary>View the three Azure resources in East US</summary>
+
+![Azure portal showing Data Factory, the storage account and the Event Hubs namespace in East US](docs/azure-resources.png)
+
+</details>
+
+<details>
+<summary>Explore all 18 tables in the Databricks catalog</summary>
+
+The `uber.bronze` schema holds the full pipeline, including the tables used for analytics.
+
+| Purpose | Tables |
+| --- | --- |
+| Batch inputs (7) | `bulk_rides` and six `map_*` lookup tables |
+| Ingestion and enrichment (3) | `rides_raw`, `stg_rides`, `silver_obt` |
+| Location history input (1) | `dim_location_view` feeds the Type 2 change tracking flow |
+| Analytics (7) | `fact`, `dim_booking`, `dim_driver`, `dim_location`, `dim_passenger`, `dim_payment`, `dim_vehicle` |
+
+![Databricks Catalog Explorer showing all 18 tables under uber.bronze](docs/databricks-catalog.png)
+
+</details>
 
 ## Average fare by pickup city
 
