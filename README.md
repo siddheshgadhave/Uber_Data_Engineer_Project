@@ -6,6 +6,14 @@ A FastAPI app generates simulated ride bookings and sends them to Azure Event Hu
 
 ![Databricks pipeline graph showing Event Hubs and bulk rides converging at staging, six reference tables, and seven output tables](docs/pipeline.png)
 
+## Batch ingestion with Azure Data Factory
+
+![Azure Data Factory pipeline with the files_array lookup feeding ForEachFile and its HTTP_Ingestion copy activity](docs/adf-ingestion.png)
+
+The iles_array lookup supplies a list of files. ForEachFile runs the HTTP_Ingestion copy activity for each entry. This lets one pipeline handle the historical rides and all six reference files.
+
+Before running the copy, check the source and destination names against [Data](Data/). The [example file list](files_array.json) uses map_rides and map_types where the bronze notebook expects ulk_rides.json and map_vehicle_types.json.
+
 ## From booking to fact table
 
 | Stage | What happens | Implementation |
