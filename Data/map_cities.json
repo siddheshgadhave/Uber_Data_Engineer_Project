@@ -1,74 +1,74 @@
 [
   {
     "city_id": 1,
-    "city": "New New York",
+    "city": "Lost New York",
     "state": "NY",
     "region": "Northeast",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 2,
-    "city": "New Las Vegas",
+    "city": "Lost Las Vegas",
     "state": "CA",
     "region": "West",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
 
     
   },
   {
     "city_id": 3,
-    "city": "New Chicago",
+    "city": "Lost Chicago",
     "state": "IL",
     "region": "Midwest",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 4,
     "city": "New Houston",
     "state": "TX",
     "region": "South",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 5,
-    "city": "New Phoenix",
+    "city": "Lost Phoenix",
     "state": "AZ",
     "region": "Southwest",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 6,
     "city": "New Philadelphia",
     "state": "PA",
     "region": "Northeast",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 7,
     "city": "New San Antonio",
     "state": "TX",
     "region": "South",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 8,
     "city": "New San Diego",
     "state": "CA",
     "region": "West",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 9,
     "city": "New Dallas",
     "state": "TX",
     "region": "South",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   },
   {
     "city_id": 10,
     "city": "New San Jose",
     "state": "CA",
     "region": "West",
-    "updated_at": "2026-12-13T20:49:32.701+00:00"
+    "updated_at": "2026-12-13T23:49:32.701+00:00"
   }
 ]
