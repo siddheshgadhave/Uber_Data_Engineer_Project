@@ -1,14 +1,13 @@
 from pyspark import pipelines as dp
+import pyspark.sql.types as T
 from pyspark.sql.functions import *
-from pyspark.sql.types import *
-
 
 # Event Hubs configuration
-EH_NAMESPACE  = "uberevents"
-EH_NAME = "ubertopic"
+EH_NAMESPACE                    = spark.conf.get("eventhub_namespace")
+EH_NAME                         = spark.conf.get("eventhub_name")
 
-
-EH_CONN_STR  = spark.conf.get("connection_string")
+EH_CONN_STR = spark.conf.get("connecting_string")
+# Kafka Consumer configuration
 
 KAFKA_OPTIONS = {
   "kafka.bootstrap.servers"  : f"{EH_NAMESPACE}.servicebus.windows.net:9093",
@@ -22,21 +21,12 @@ KAFKA_OPTIONS = {
   "failOnDataLoss"           : 'true',
   "startingOffsets"          : 'earliest'
 }
-
 @dp.table
 def rides_raw():
     df = spark.readStream.format("kafka")\
-                .options(**KAFKA_OPTIONS)\
-                .load()
+          .options( ** KAFKA_OPTIONS)\
+          .load()
 
     # Converting Values To string
     df = df.withColumn("rides",col("value").cast("string"))
-
     return df
-
-
-
-
-
-
-
